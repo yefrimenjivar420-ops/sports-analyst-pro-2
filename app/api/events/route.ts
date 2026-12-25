@@ -8,7 +8,7 @@ export async function GET(request: NextRequest) {
   const sport = SPORTS[sportInput];
   if (!sport) return NextResponse.json({ error: "Deporte no admitido. Usa basketball o soccer." }, { status: 400 });
   const date = request.nextUrl.searchParams.get("date") ?? new Date().toISOString().slice(0, 10);
-  if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(date)) return NextResponse.json({ error: "Fecha inválida. Usa AAAA-MM-DD." }, { status: 400 });
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return NextResponse.json({ error: "Fecha inválida. Usa AAAA-MM-DD." }, { status: 400 });
   const url = new URL(`https://api.sportstatsapi.com/api/v1/${sport}/matches`);
   url.searchParams.set("date", date);
   if (sport === "basketball") url.searchParams.set("league_id", "l1jy");
