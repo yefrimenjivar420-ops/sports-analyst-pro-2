@@ -1,38 +1,28 @@
 # SPORTS ANALYST PRO 2.0
 
-Plataforma web en español para análisis estadístico y evaluación de mercados deportivos.
+Panel inicial en español para consultar calendario y resultados de NBA y fútbol mediante SportStatsAPI.
 
-## Principios
-- Presupuesto de APIs: US$0/mes.
-- No inventar lesiones, cuotas, estadísticas ni mercados no disponibles.
-- Mostrar fuente, fecha de actualización y datos faltantes.
-- Ningún cálculo garantiza resultados.
+## Requisitos
+- Node.js 20+
+- Clave SportStatsAPI gratuita (uso no comercial)
 
-## Tecnologías
-- Next.js, React y TypeScript.
-- Rutas API del servidor para proteger claves.
-- Modelos estadísticos y simulaciones en fases posteriores.
+## Variable secreta
+Configura `SPORTSTATS_KEY` en las variables de entorno del hosting. Nunca agregues la clave real a GitHub ni al frontend. Usa `.env.example` como referencia.
 
-## Estado
-- [x] Panel adaptable y calculadora de probabilidad, cuota justa y EV.
-- [x] Conector de calendario/resultados NBA y fútbol preparado.
-- [ ] Modelos específicos, simulaciones y comparador de líneas.
-- [ ] Seguimiento de apuestas, ROI, drawdown y calibración.
-
-## Configuración de la fuente gratuita
-1. Crear una cuenta gratuita en https://account.sportstatsapi.com/
-2. Copiar la clave API privada.
-3. En el hosting, agregar la variable de entorno `SPORTSTATS_KEY` con esa clave.
-4. Nunca publicar la clave en el navegador ni subirla a GitHub.
-5. Consultar NBA o fútbol desde el panel.
-
-La fuente gratuita tiene límites y restricciones: 100 consultas/día hasta el 31-12-2026 y 30/día desde el 01-01-2027, máximo 5 por minuto. Desde enero de 2027 limita el rango a tres días atrás y tres adelante, y no incluye marcadores en vivo. Datos con retraso de hasta 15 minutos; uso no comercial y atribución visible.
-
-No incluye cuotas, lesiones, box scores ni estadísticas detalladas de jugadores en el plan gratuito. Ver `docs/FUENTES-GRATUITAS.md`.
-
-## Ejecutar
+## Desarrollo local
 ```bash
 npm install
+cp .env.example .env.local
+# Edita .env.local y coloca tu clave privada
 npm run dev
-``
-Abrir http://localhost:3000.
+```
+
+## Funcionalidad actual
+- `/api/events?sport=basketball&date=AAAA-MM-DD` para NBA.
+- `/api/events?sport=soccer&date=AAAA-MM-DD` para fútbol.
+- La clave se envía únicamente desde el servidor.
+
+## Límites
+El plan gratuito es para proyectos no comerciales y requiere atribución visible. No incluye cuotas de apuestas, lesiones ni estadísticas avanzadas de jugadores. La aplicación todavía no genera pronósticos ni recomienda apuestas.
+
+Fuente: https://sportstatsapi.com/docs/quickstart/
